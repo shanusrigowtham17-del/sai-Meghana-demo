@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Meghana Technical Consultants LLP — Engineering Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── RESET & ROOT ─────────────────────────────── */
+:root {
+  /* Clean white and light blue-grey backgrounds */
+  --bg-main: #ffffff;
+  --bg-alt: #f0f4f8; 
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  
+  /* Text colors matching the deep navy of the logo */
+  --text-main: #001229;
+  --text-muted: #4a5d73;
+  --text-light: #8b9eb3;
+  
+  /* Theme Accents derived from the logo gradient */
+  --accent-cyan: #00adef;
+  --accent-navy: #002147;
+  --gradient-primary: linear-gradient(135deg, #00adef, #004d99);
+  
+  --border: rgba(0, 173, 239, 0.15);
+  --border-strong: rgba(0, 173, 239, 0.35);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg-main); color:var(--text-main);
+  overflow-x:hidden;
+}
+
+/* ── 3D CANVAS ───────────────────────────────── */
+#three-canvas {
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  z-index:0; 
+  pointer-events:auto; 
+}
+
+/* ── NAV & LOGO ──────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:1rem 4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--bg-glass);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  animation:slideDown .8s ease both;
+  pointer-events: auto;
+}
+@keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: opacity 0.3s ease;
+}
+.nav-brand:hover {
+  opacity: 0.8;
+}
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px; /* Increased from 55px */
+  height: 68px; /* Increased from 55px */
+}
+.brand-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.brand-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.brand-text span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+
+.nav-links { display:flex; gap:2.5rem; }
+.nav-links a {
+  text-decoration:none; color:var(--text-muted);
+  font-size:.82rem; font-weight:600;
+  letter-spacing:.07em; text-transform:uppercase;
+  transition:color .3s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0;
+  height:2px; background:var(--accent-cyan);
+  transform:scaleX(0); transition:transform .35s;
+}
+.nav-links a:hover, .nav-links a.active { color:var(--accent-navy); }
+.nav-links a:hover::after, .nav-links a.active::after { transform:scaleX(1); }
+.nav-cta {
+  background:var(--gradient-primary); color:var(--bg-main);
+  padding:.52rem 1.4rem; border-radius:3px;
+  text-decoration:none; font-size:.8rem; font-weight:700;
+  letter-spacing:.07em; text-transform:uppercase;
+  transition:box-shadow .3s,transform .2s;
+  position:relative; overflow:hidden;
+}
+.nav-cta:hover { transform:translateY(-1px); box-shadow: 0 8px 20px rgba(0, 173, 239, 0.25); }
+
+/* ── SCROLL CONTAINER ───────────────────────── */
+#scroll-container { position:relative; z-index:10; pointer-events:none; }
+.page-section { pointer-events:none; }
+.hero-content, .hero-scroll-hint, .marquee-wrap, .svc-grid, .exp-list, .about-split, .contact-split {
+  pointer-events:auto;
+}
+
+/* ── PAGE SECTIONS ──────────────────────────── */
+.page-section {
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:7rem 4rem 5rem;
+  position:relative;
+}
+
+/* ── HERO ────────────────────────────────────── */
+#sec-home {
+  min-height:100vh;
+  background:linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.7) 60%, rgba(255,255,255,1) 100%);
+}
+.hero-content { max-width:680px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:.38rem 1rem; border:1px solid var(--border-strong); border-radius:3px;
+  margin-bottom:2rem; font-size:.72rem; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--accent-navy);
+  background:var(--bg-glass);
+  animation:fadeUp .8s .4s ease both;
+}
+.hero-badge::before {
+  content:''; width:5px; height:5px; border-radius:50%;
+  background:var(--accent-cyan); animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,5.2rem);
+  font-weight:700; line-height:1.07;
+  margin-bottom:1.6rem; color:var(--text-main);
+  animation:fadeUp .8s .6s ease both;
+  pointer-events:none;
+}
+.hero-title em { font-style:italic; color:var(--accent-cyan); }
+.hero-sub {
+  font-size:1.05rem; color:var(--text-muted); line-height:1.8;
+  max-width:480px; margin-bottom:3rem;
+  animation:fadeUp .8s .8s ease both;
+}
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp .8s 1s ease both; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--gradient-primary); color:var(--bg-main);
+  padding:.9rem 2.2rem; border-radius:3px;
+  text-decoration:none; font-weight:700; font-size:.88rem;
+  letter-spacing:.05em; transition:all .3s;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0, 173, 239, 0.25); }
+.btn-outline {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--accent-cyan); color:var(--accent-navy);
+  padding:.9rem 2.2rem; border-radius:3px; background:var(--bg-glass);
+  text-decoration:none; font-weight:600; font-size:.88rem; transition:all .3s;
+}
+.btn-outline:hover { background:var(--accent-cyan); color:var(--bg-main); transform:translateY(-2px); }
+.hero-scroll-hint {
+  position:absolute; bottom:3rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.6rem;
+  animation:fadeUp .8s 1.4s ease both;
+}
+.scroll-line {
+  width:1px; height:60px; background:linear-gradient(to bottom,var(--accent-cyan),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:.2;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-label { font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent-navy); font-weight: 600;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION STYLES ──────────────────────────── */
+.sec-bg-dark { background:var(--bg-glass); }
+.sec-bg-mid  { background:rgba(240,244,248,0.85); }
+.sec-label {
+  font-size:.7rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--accent-cyan); font-weight:700; margin-bottom:.7rem;
+}
+.sec-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700; line-height:1.15; margin-bottom:1.2rem; color:var(--text-main);
+}
+.sec-title em { font-style:italic; color:var(--accent-cyan); }
+.sec-desc { color:var(--text-muted); font-size:.96rem; line-height:1.8; max-width:520px; }
+
+/* ── MARQUEE ──────────────────────────────────── */
+.marquee-wrap {
+  position:relative; z-index:50;
+  background:var(--gradient-primary); overflow:hidden;
+  padding:1rem 0; white-space:nowrap;
+}
+.marquee-track {
+  display:inline-flex;
+  animation:marquee 30s linear infinite;
+}
+.marquee-track span {
+  font-size:.75rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--bg-main); padding:0 2.5rem;
+}
+.marquee-track span::after { content:'◆'; margin-left:2.5rem; opacity:.3; }
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SERVICES GRID ────────────────────────────── */
+.svc-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1px; background:var(--border); margin-top:3rem;
+  border: 1px solid var(--border);
+}
+.svc-card {
+  background:var(--bg-main);
+  padding:2.2rem 1.8rem;
+  position:relative; overflow:hidden;
+  transition:all .4s;
+  cursor:default;
+}
+.svc-card::before {
+  content:''; position:absolute; top:0; left:0;
+  width:3px; height:0; background:var(--accent-cyan);
+  transition:height .5s ease;
+}
+.svc-card:hover { background:var(--bg-alt); }
+.svc-card:hover::before { height:100%; }
+.svc-icon { font-size:1.5rem; margin-bottom:1.2rem; filter: sepia(100%) hue-rotate(180deg) saturate(300%); opacity: 0.8;}
+.svc-name {
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem; font-weight:600; margin-bottom:.6rem; line-height:1.3; color: var(--accent-navy);
+}
+.svc-desc { font-size:.85rem; color:var(--text-muted); line-height:1.7; }
+.svc-tag {
+  display:inline-block; margin-top:1rem;
+  font-size:.68rem; color:var(--accent-cyan); letter-spacing:.1em;
+  text-transform:uppercase; font-weight:700;
+}
+
+/* ── EXPERTISE LIST ───────────────────────────── */
+.exp-list { margin-top:2.5rem; display:flex; flex-direction:column; gap:1px; background:var(--border); border: 1px solid var(--border); }
+.exp-item {
+  display:grid; grid-template-columns:3rem 1fr auto;
+  align-items:center; gap:2rem;
+  padding:1.6rem 2rem;
+  background:var(--bg-main);
+  position:relative; overflow:hidden;
+  transition:all .3s;
+}
+.exp-item::before {
+  content:''; position:absolute; top:0; left:0; bottom:0;
+  width:3px; background:var(--gradient-primary);
+  transform:scaleY(0); transition:transform .4s; transform-origin:bottom;
+}
+.exp-item:hover { background:var(--bg-alt); }
+.exp-item:hover::before { transform:scaleY(1); }
+.exp-n { font-family:'Playfair Display',serif; font-size:.85rem; color:var(--text-light); font-weight:700; }
+.exp-item:hover .exp-n { color:var(--accent-cyan); }
+.exp-title { font-size:.95rem; font-weight:600; color:var(--accent-navy); }
+.exp-badge {
+  padding:.28rem .8rem; border:1px solid var(--border-strong); border-radius:2px;
+  font-size:.68rem; color:var(--accent-navy); letter-spacing:.08em; text-transform:uppercase;
+  white-space:nowrap; background:var(--bg-alt); font-weight:600;
+}
+
+/* ── ABOUT SPLIT ─────────────────────────────── */
+.about-split { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.about-facts { display:flex; gap:2.5rem; margin-top:2rem; flex-wrap:wrap; }
+.fact { border-left:2px solid var(--accent-cyan); padding-left:1rem; }
+.fact-val { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--accent-navy); }
+.fact-label { font-size:.75rem; color:var(--text-muted); margin-top:2px; letter-spacing:.04em; font-weight:600;}
+.about-legal {
+  border:1px solid var(--border); border-radius:3px;
+  padding:2rem; margin-top:2rem; background:var(--bg-main);
+  display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;
+}
+.legal-item-label { font-size:.68rem; color:var(--accent-cyan); letter-spacing:.1em; text-transform:uppercase; margin-bottom:.3rem; font-weight:700;}
+.legal-item-val { font-size:.92rem; font-weight:500; color:var(--accent-navy); }
+
+/* ── CONTACT SECTION ─────────────────────────── */
+.contact-split { display:grid; grid-template-columns:1fr 1.3fr; gap:5rem; align-items:start; }
+.contact-cards { display:flex; flex-direction:column; gap:.8rem; margin-top:1.5rem; }
+.cc {
+  display:flex; align-items:center; gap:1rem;
+  padding:1.1rem 1.4rem; border:1px solid var(--border); border-radius:3px; background:var(--bg-main);
+  text-decoration:none; color:var(--text-main); transition:all .3s;
+  position:relative; overflow:hidden;
+}
+.cc::after { content:''; position:absolute; inset:0; background:var(--bg-alt); transform:translateX(-100%); transition:transform .3s; }
+.cc:hover { border-color:var(--accent-cyan); }
+.cc:hover::after { transform:translateX(0); }
+.cc-icon {
+  width:42px; height:42px; background:var(--bg-alt); border:1px solid var(--border);
+  border-radius:3px; display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0; position:relative; z-index:1; color: var(--accent-cyan);
+}
+.cc-text { position:relative; z-index:1; }
+.cc-lbl { font-size:.68rem; color:var(--text-light); letter-spacing:.1em; text-transform:uppercase; font-weight:600;}
+.cc-val { font-size:.95rem; font-weight:600; margin-top:2px; color:var(--accent-navy); }
+.form-wrap {
+  background:var(--bg-main); border:1px solid var(--border);
+  border-radius:3px; padding:2.8rem; box-shadow: 0 10px 40px rgba(0,173,239,0.05);
+}
+.form-wrap h3 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; margin-bottom:.4rem; color:var(--accent-navy);}
+.form-wrap p { font-size:.87rem; color:var(--text-muted); margin-bottom:2rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.fg { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+.fg label { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-light); font-weight:700; }
+.fg input, .fg select, .fg textarea {
+  background:var(--bg-alt); border:1px solid var(--border);
+  color:var(--text-main); padding:.82rem 1rem; border-radius:3px;
+  font-family:'DM Sans',sans-serif; font-size:.92rem;
+  transition:all .3s; outline:none; resize:none; width:100%;
+}
+.fg input::placeholder, .fg textarea::placeholder { color:var(--text-light); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--accent-cyan); background:var(--bg-main); box-shadow: 0 0 0 3px rgba(0,173,239,0.1);}
+.submit-btn {
+  width:100%; background:var(--gradient-primary); color:var(--bg-main);
+  padding:1rem; border:none; border-radius:3px;
+  font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:700;
+  letter-spacing:.07em; text-transform:uppercase;
+  cursor:pointer; transition:all .3s; margin-top:.5rem;
+}
+.submit-btn:hover { box-shadow:0 8px 25px rgba(0, 173, 239, 0.3); transform:translateY(-1px); }
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  position:relative; z-index:50;
+  background:var(--accent-navy); border-top:1px solid var(--border);
+  padding:2.5rem 4rem; color:var(--bg-main);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:1.5rem;
+  pointer-events: auto;
+}
+.ft-brand { font-family:'DM Sans',sans-serif; font-size:1.1rem; font-weight:600; color:var(--bg-main); letter-spacing:0.05em;}
+.ft-meta { font-size:.75rem; color:var(--text-light); margin-top:5px; }
+.ft-links { display:flex; gap:2rem; }
+.ft-links a { font-size:.75rem; color:var(--text-light); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; transition:color .3s; font-weight:600;}
+.ft-links a:hover { color:var(--accent-cyan); }
+.ft-copy { font-size:.73rem; color:var(--text-light); }
+
+/* ── REVEAL ANIMATION ────────────────────────── */
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .75s ease,transform .75s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ── SCENE STATE INDICATOR ───────────────────── */
+.scene-indicator {
+  position:fixed; right:2rem; top:50%; transform:translateY(-50%);
+  z-index:500; display:flex; flex-direction:column; gap:.6rem;
+  pointer-events:auto;
+}
+.si-dot {
+  width:6px; height:6px; border-radius:50%; border:1px solid var(--border-strong);
+  background:transparent; transition:all .4s; cursor:pointer;
+}
+.si-dot.active { background:var(--accent-cyan); border-color:var(--accent-cyan); transform:scale(1.4); }
+
+/* ── 3D STATE BADGE ───────────────────────────── */
+.state-badge {
+  position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+  z-index:500; display:flex; align-items:center; gap:.8rem;
+  padding:.5rem 1.4rem; background:var(--bg-glass);
+  border:1px solid var(--border); border-radius:3px;
+  font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-navy); backdrop-filter:blur(10px);
+  transition:opacity .5s; box-shadow: 0 4px 20px rgba(0,173,239,0.08);
+}
+.state-badge::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--accent-cyan); animation:blink 2s infinite; }
+.state-badge-text { color:var(--accent-navy); font-weight:700; }
+
+/* ── PERF OVERLAY ─────────────────────────────── */
+#perf { position:fixed; top:5rem; right:1rem; z-index:999; font-size:.65rem; color:var(--text-light); font-family:monospace; pointer-events:none; }
+
+@media(max-width:900px){
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .page-section { padding:5rem 1.5rem 4rem; }
+  .about-split, .contact-split { grid-template-columns:1fr; gap:3rem; }
+  .form-row { grid-template-columns:1fr; }
+  footer { padding:2rem 1.5rem; }
+  .scene-indicator { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- THREE.JS CANVAS -->
+<canvas id="three-canvas"></canvas>
+
+<!-- PERF COUNTER -->
+<div id="perf">FPS: --</div>
+
+<!-- SCENE STATE BADGE -->
+<div class="state-badge"><span class="state-badge-text" id="stateLabel">Initializing Scene...</span></div>
+
+<!-- SCENE PAGE INDICATORS -->
+<div class="scene-indicator">
+  <div class="si-dot active" data-target="sec-home"></div>
+  <div class="si-dot" data-target="sec-services"></div>
+  <div class="si-dot" data-target="sec-expertise"></div>
+  <div class="si-dot" data-target="sec-about"></div>
+  <div class="si-dot" data-target="sec-contact"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#sec-home" class="nav-brand">
+    <div class="brand-icon">
+      <!-- High-fidelity Scalable Vector Logo derived from provided image -->
+      <svg viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(100, 5)">
+          <!-- Top Chevron -->
+          <polygon points="0,0 22,25 0,16" fill="#001a4d" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,0 -22,25 0,16" fill="#00a8e8" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          
+          <!-- Layer 2 -->
+          <polygon points="0,11 44,48 0,33" fill="#002b66" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,11 -44,48 0,33" fill="#00b4d8" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          
+          <!-- Layer 3 -->
+          <polygon points="0,22 66,71 0,50" fill="#003c80" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,22 -66,71 0,50" fill="#00c0f0" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          
+          <!-- Layer 4 -->
+          <polygon points="0,33 88,94 0,67" fill="#004d99" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,33 -88,94 0,67" fill="#00ccff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          
+          <!-- Layer 5 (Bottom) -->
+          <polygon points="0,44 110,117 0,84" fill="#0066b3" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,44 -110,117 0,84" fill="#00d4ff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="brand-text">
+      Sai Meghana
+      <span>Technical Consultants</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#sec-home" class="active" data-nav>Home</a>
+    <a href="#sec-services" data-nav>Services</a>
+    <a href="#sec-expertise" data-nav>Expertise</a>
+    <a href="#sec-about" data-nav>About</a>
+    <a href="#sec-contact" data-nav>Contact</a>
+  </div>
+  <a href="tel:+919963399663" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- SCROLL CONTAINER -->
+<div id="scroll-container">
+
+  <!-- ── HOME ─────────────────────────────────── -->
+  <section id="sec-home" class="page-section sec-bg-dark" data-scene="home">
+    <div class="hero-content">
+      <div class="hero-badge">Est. 2+ Years · LLP · GST Registered · Hyderabad</div>
+      <h1 class="hero-title">Engineering<br><em>Excellence.</em><br>Built to Last.</h1>
+      <p class="hero-sub">End-to-end civil, structural, and architectural consultancy for industrial and infrastructure projects across Telangana and beyond.</p>
+      <div class="hero-btns">
+        <a href="#sec-services" class="btn-primary">Explore Services →</a>
+        <a href="tel:+919963399663" class="btn-outline">📞 +91 99633 99663</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scroll to build</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" style="position:relative;z-index:50;">
+    <div class="marquee-track">
+      <span>Architectural Design</span><span>RCC Structures</span><span>Machine Foundations</span><span>Industrial Sheds</span><span>Roads & Drainage</span><span>Silos & Chimneys</span><span>Contract Management</span><span>Civil Supervision</span>
+      <span>Architectural Design</span><span>RCC Structures</span><span>Machine Foundations</span><span>Industrial Sheds</span><span>Roads & Drainage</span><span>Silos & Chimneys</span><span>Contract Management</span><span>Civil Supervision</span>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ──────────────────────────────── -->
+  <section id="sec-services" class="page-section sec-bg-dark" data-scene="services" style="flex-direction:column;align-items:flex-start;">
+    <div class="reveal">
+      <div class="sec-label">Core Services</div>
+      <h2 class="sec-title">What We <em>Deliver</em></h2>
+      <p class="sec-desc">Comprehensive construction and consultancy services for industrial and infrastructure projects — executed with precision and delivered on time.</p>
+    </div>
+    <div class="svc-grid reveal" style="width:100%;margin-top:3rem;">
+      <div class="svc-card"><div class="svc-icon">🏗️</div><div class="svc-name">Architectural Layout Design</div><p class="svc-desc">Industrial facility planning with precision CAD documentation and full regulatory compliance.</p><span class="svc-tag">Architecture →</span></div>
+      <div class="svc-card"><div class="svc-icon">⚙️</div><div class="svc-name">Reinforced Cement Concrete</div><p class="svc-desc">Structural RCC works — foundations, slabs, beams, columns — designed for maximum durability.</p><span class="svc-tag">Structural →</span></div>
+      <div class="svc-card"><div class="svc-icon">🔩</div><div class="svc-name">Heavy Machine Foundations</div><p class="svc-desc">Dynamic load analysis and vibration isolation for turbines, compressors, and industrial presses.</p><span class="svc-tag">Specialized →</span></div>
+      <div class="svc-card"><div class="svc-icon">🛣️</div><div class="svc-name">Roads, Drainage & Utilities</div><p class="svc-desc">Complete internal utility infrastructure — roads, storm drainage, water supply, utility corridors.</p><span class="svc-tag">Infrastructure →</span></div>
+      <div class="svc-card"><div class="svc-icon">🏭</div><div class="svc-name">Silos, Chimneys & Sheds</div><p class="svc-desc">Large-span industrial structures for manufacturing, bulk storage, and emission management.</p><span class="svc-tag">Industrial →</span></div>
+      <div class="svc-card"><div class="svc-icon">📋</div><div class="svc-name">Contract Management</div><p class="svc-desc">Vendor selection, tendering, and contract management for on-time, on-budget delivery.</p><span class="svc-tag">Consultancy →</span></div>
+      <div class="svc-card"><div class="svc-icon">📐</div><div class="svc-name">Architectural Engineering</div><p class="svc-desc">Integrated structural and architectural engineering for industrial and commercial developments.</p><span class="svc-tag">Engineering →</span></div>
+      <div class="svc-card"><div class="svc-icon">🔍</div><div class="svc-name">Civil Supervision (E2E)</div><p class="svc-desc">End-to-end site supervision, quality assurance, and progress monitoring through final handover.</p><span class="svc-tag">Supervision →</span></div>
+    </div>
+  </section>
+
+  <!-- ── EXPERTISE ─────────────────────────────── -->
+  <section id="sec-expertise" class="page-section sec-bg-mid" data-scene="expertise" style="flex-direction:column;align-items:flex-start;">
+    <div class="reveal">
+      <div class="sec-label">Domain Expertise</div>
+      <h2 class="sec-title">Industrial-Grade<br><em>Capabilities</em></h2>
+      <p class="sec-desc">Eight specialized domains built over 2+ years of project delivery — from concept to structural completion.</p>
+    </div>
+    <div class="exp-list reveal" style="width:100%;">
+      <div class="exp-item"><span class="exp-n">01</span><div><div class="exp-title">Industrial Architectural Services — Plant Layout & Facility Design</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">Master layout planning, admin blocks, safety & regulatory compliance</div></div><span class="exp-badge">Architecture</span></div>
+      <div class="exp-item"><span class="exp-n">02</span><div><div class="exp-title">Structural RCC Works — Foundations, Slabs & Frames</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">IS code compliance, structural frame construction, quality material testing</div></div><span class="exp-badge">Structural</span></div>
+      <div class="exp-item"><span class="exp-n">03</span><div><div class="exp-title">Heavy Machine Foundations — Precision Engineering</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">Dynamic load analysis, anchor bolt design, post-installation alignment</div></div><span class="exp-badge">Specialized</span></div>
+      <div class="exp-item"><span class="exp-n">04</span><div><div class="exp-title">Industrial Utility Infrastructure — Roads, Drainage & Water Supply</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">Internal road systems, storm drainage, water networks, utility corridors</div></div><span class="exp-badge">Infrastructure</span></div>
+      <div class="exp-item"><span class="exp-n">05</span><div><div class="exp-title">Silos, Chimneys & Industrial Sheds — Storage & Process Structures</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">Grain & cement silos, industrial chimneys, large-span pre-engineered sheds</div></div><span class="exp-badge">Industrial</span></div>
+      <div class="exp-item"><span class="exp-n">06</span><div><div class="exp-title">Vendor Selection, Tendering & Contract Management</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">RFQ preparation, techno-commercial comparison, contractor performance monitoring</div></div><span class="exp-badge">Consultancy</span></div>
+      <div class="exp-item"><span class="exp-n">07</span><div><div class="exp-title">Architectural Engineering Services — Design & Build Integration</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">BOQ preparation, MEP coordination, value engineering & cost optimization</div></div><span class="exp-badge">Engineering</span></div>
+      <div class="exp-item"><span class="exp-n">08</span><div><div class="exp-title">Civil & Infrastructure — End-to-End Supervisory Services</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.25rem">Site supervision, quality assurance, material testing, punch-list resolution</div></div><span class="exp-badge">Supervision</span></div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────────── -->
+  <section id="sec-about" class="page-section sec-bg-dark" data-scene="about">
+    <div class="about-split" style="width:100%;">
+      <div class="reveal">
+        <div class="sec-label">About Us</div>
+        <h2 class="sec-title">A Legacy of<br><em>Technical Precision</em></h2>
+        <p class="sec-desc">Founded in Hyderabad, Sai Meghana Technical Consultants LLP has grown from a focused civil consultancy into a full-spectrum technical services firm over 2+ years. Every structure we deliver reflects our commitment to engineering excellence.</p>
+        <div class="about-facts">
+          <div class="fact"><div class="fact-val">2+</div><div class="fact-label">Years in Operation</div></div>
+          <div class="fact"><div class="fact-val">8+</div><div class="fact-label">Service Verticals</div></div>
+          <div class="fact"><div class="fact-val">LLP</div><div class="fact-label">Legal Partnership</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="about-legal">
+          <div><div class="legal-item-label">Company</div><div class="legal-item-val">Sai Meghana Technical Consultants LLP</div></div>
+          <div><div class="legal-item-label">Legal Status</div><div class="legal-item-val">Partnership (LLP)</div></div>
+          <div><div class="legal-item-label">Nature</div><div class="legal-item-val">Service Provider & Others</div></div>
+          <div><div class="legal-item-label">GST Number</div><div class="legal-item-val">36**********1ZZ</div></div>
+          <div><div class="legal-item-label">GST Registered</div><div class="legal-item-val">October 2024</div></div>
+          <div><div class="legal-item-label">Location</div><div class="legal-item-val">Hyderabad, Telangana</div></div>
+          <div><div class="legal-item-label">Turnover Range</div><div class="legal-item-val">0 – 40 Lakh p.a.</div></div>
+          <div><div class="legal-item-label">Experience</div><div class="legal-item-val">2+ Years Active</div></div>
+        </div>
+        <div style="margin-top:1.8rem;padding:1.5rem;border:1px solid var(--border);border-radius:3px;background:var(--bg-main);">
+          <p style="font-size:.88rem;color:var(--text-muted);line-height:1.7">Our values: <strong style="color:var(--text-main)">Precision · Integrity · Timeliness · Excellence</strong><br>We don't deliver minimum viable — we deliver exceptional. Every project reflects our highest standards of workmanship and our deep respect for the built environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ─────────────────────────────────── -->
+  <section id="sec-contact" class="page-section sec-bg-mid" data-scene="contact">
+    <div class="contact-split" style="width:100%;">
+      <div class="reveal">
+        <div class="sec-label">Get In Touch</div>
+        <h2 class="sec-title">Let's Build<br><em>Together.</em></h2>
+        <p class="sec-desc" style="margin-bottom:1.5rem">Reach out for project enquiries, technical consultations, or to request a competitive quote. Our team responds within one business day.</p>
+        <div class="contact-cards">
+          <a href="tel:+919963399663" class="cc"><div class="cc-icon">📞</div><div class="cc-text"><div class="cc-lbl">Phone / Mobile</div><div class="cc-val">+91 99633 99663</div></div></a>
+          <a href="mailto:vnvlrao@yahoo.com" class="cc"><div class="cc-icon">✉️</div><div class="cc-text"><div class="cc-lbl">Email</div><div class="cc-val">vnvlrao@yahoo.com</div></div></a>
+          <div class="cc" style="cursor:default"><div class="cc-icon">📍</div><div class="cc-text"><div class="cc-lbl">Location</div><div class="cc-val">Hyderabad, Telangana, India</div></div></div>
+          <div class="cc" style="cursor:default"><div class="cc-icon">🕐</div><div class="cc-text"><div class="cc-lbl">Business Hours</div><div class="cc-val">Mon – Sat, 9:00 AM – 6:00 PM</div></div></div>
+        </div>
+      </div>
+      <div class="form-wrap reveal">
+        <div id="formArea">
+          <h3>Request a Quote</h3>
+          <p>All enquiries are sent directly to <strong style="color:var(--text-main)">vnvlrao@yahoo.com</strong></p>
+          <div class="form-row">
+            <div class="fg"><label>Full Name *</label><input type="text" id="fn" placeholder="Your name" required></div>
+            <div class="fg"><label>Company</label><input type="text" id="fc" placeholder="Organisation"></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Phone *</label><input type="tel" id="fp" placeholder="+91 XXXXX XXXXX" required></div>
+            <div class="fg"><label>Email</label><input type="email" id="fe" placeholder="your@email.com"></div>
+          </div>
+          <div class="fg"><label>Service Required *</label>
+            <select id="fs">
+              <option value="">Select a service...</option>
+              <option>Architectural Layout Designing Services</option>
+              <option>Reinforced Cement Concrete Work</option>
+              <option>Heavy Machine Foundations</option>
+              <option>Roads, Drainage & Utility Infrastructure</option>
+              <option>Silos, Chimneys & Industrial Sheds</option>
+              <option>Vendor Selection & Contract Management</option>
+              <option>Architectural Engineering Services</option>
+              <option>Civil & Infrastructure Supervision</option>
+              <option>Multiple Services / General Enquiry</option>
+            </select>
+          </div>
+          <div class="fg"><label>Project Details *</label><textarea id="fd" rows="4" placeholder="Describe your project — structure type, size, timeline, requirements..." required></textarea></div>
+          <button class="submit-btn" onclick="sendEnq()">Send Enquiry →</button>
+        </div>
+        <div id="successArea" style="display:none;text-align:center;padding:2.5rem 1rem">
+          <div style="font-size:2.5rem;margin-bottom:1rem">✅</div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--accent-navy);margin-bottom:.6rem">Enquiry Sent!</h4>
+          <p style="font-size:.9rem;color:var(--text-muted);line-height:1.8">Your message has been sent to <strong style="color:var(--accent-cyan)">vnvlrao@yahoo.com</strong>.<br>We'll respond within one business day.<br><br>For urgent needs: <a href="tel:+919963399663" style="color:var(--accent-navy)">+91 99633 99663</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /scroll-container -->
+
+<footer>
+  <div>
+    <div class="ft-brand" style="display:flex;align-items:center;gap:12px;">
+      <div style="width: 32px; height: 32px;">
+        <svg viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(100, 5)">
+            <polygon points="0,0 22,25 0,16" fill="#ffffff" stroke="#002147" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="0,0 -22,25 0,16" fill="#00adef" stroke="#002147" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="0,11 44,48 0,33" fill="#ffffff" stroke="#002147" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="0,11 -44,48 0,33" fill="#00adef" stroke="#002147" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="0,22 66,71 0,50" fill="#ffffff" stroke="#002147" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="0,22 -66,71 0,50" fill="#00adef" stroke="#002147" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      SAI MEGHANA TECHNICAL CONSULTANTS
+    </div>
+    <div class="ft-meta">Hyderabad, Telangana · GST: 36**********1ZZ · Reg. Oct 2024</div>
+  </div>
+  <div class="ft-links">
+    <a href="#sec-home">Home</a><a href="#sec-services">Services</a><a href="#sec-expertise">Expertise</a><a href="#sec-about">About</a><a href="#sec-contact">Contact</a>
+  </div>
+  <div class="ft-copy">© 2024 Sai Meghana Technical Consultants LLP. All rights reserved.</div>
+</footer>
+
+<!-- THREE.JS CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+'use strict';
+/* ═══════════════════════════════════════════════════════════
+   SAI MEGHANA — INTERACTIVE 3D BACKGROUND ENGINE
+   Architecture: Three.js r128
+   Theme: Deep Blue Blueprint Integration 
+   Interaction: Desktop Hover Raycasting, Drag to Orbit, Particle Repulsion
+═══════════════════════════════════════════════════════════ */
+
+// ── CORE SETUP ──────────────────────────────────────────
+const canvas = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xffffff, 0.012);
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
+camera.position.set(0, 14, 52);
+camera.lookAt(0, 0, 0);
+
+// ── STATE ────────────────────────────────────────────────
+const state = {
+  scroll: 0,
+  section: 'home',
+  sectionProgress: 0,
+  mouse: new THREE.Vector2(0, 0),
+  targetMouse: new THREE.Vector2(0, 0),
+  dragOffset: { x: 0, y: 0 },
+  isDragging: false,
+  time: 0,
+  fps: 60,
+  lastTime: 0,
+  frameCount: 0,
+  visible: true,
+  cameraBase: new THREE.Vector3(0, 14, 52),
+  cameraTarget: new THREE.Vector3(0, 14, 52),
+};
+
+const raycaster = new THREE.Raycaster();
+
+// ── MINIMAL THEME PALETTE (DEEP BLUE & NAVY) ──────────
+const C = {
+  ground: new THREE.Color(0xffffff),
+  cyan:   new THREE.Color(0x002244), // Deep Midnight Blue
+  navy:   new THREE.Color(0x001f3f)
+};
+
+// ── MATERIALS ─────────────────────────────────────────────
+const MAT = {
+  // Deep Blue glowing blueprints
+  blueprint: new THREE.MeshBasicMaterial({
+    color: C.cyan, wireframe: true, transparent: true, opacity: 0.15
+  }),
+  blueprintGlow: new THREE.LineBasicMaterial({
+    color: C.cyan, transparent: true, opacity: 0.35
+  }),
+  // Navy blue assembly phase
+  assembly: new THREE.MeshLambertMaterial({
+    color: 0x003366, transparent: true, opacity: 0.7,
+    emissive: 0x001229, emissiveIntensity: 0.2
+  }),
+  // Clean white solids with subtle deep blue bounce light
+  solid: new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    emissive: C.cyan, emissiveIntensity: 0.05
+  }),
+  ground: new THREE.MeshLambertMaterial({ color: C.ground }),
+  gridLine: new THREE.LineBasicMaterial({
+    color: C.cyan, transparent: true, opacity: 0.08
+  }),
+  pipe: new THREE.MeshLambertMaterial({
+    color: 0xe0f4fc, emissive: 0x002244, emissiveIntensity: 0.1
+  }),
+};
+
+// ── LIGHTS ───────────────────────────────────────────────
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+scene.add(ambientLight);
+
+const sunLight = new THREE.DirectionalLight(0xffffff, 0.8);
+sunLight.position.set(30, 60, 20);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.near = 0.5;
+sunLight.shadow.camera.far = 200;
+sunLight.shadow.camera.left = -80;
+sunLight.shadow.camera.right = 80;
+sunLight.shadow.camera.top = 80;
+sunLight.shadow.camera.bottom = -80;
+sunLight.shadow.bias = -0.001;
+scene.add(sunLight);
+
+// Deep blue fill light
+const cyanLight = new THREE.PointLight(0x002244, 1.2, 80);
+cyanLight.position.set(0, 20, 10);
+scene.add(cyanLight);
+
+const rimLight = new THREE.DirectionalLight(0x004d99, 0.5);
+rimLight.position.set(-30, 10, -20);
+scene.add(rimLight);
+
+// ── TERRAIN GRID ────────────────────────────────────────
+function buildGrid() {
+  const group = new THREE.Group();
+  const size = 120, step = 6;
+
+  const groundGeo = new THREE.PlaneGeometry(size, size);
+  const ground = new THREE.Mesh(groundGeo, MAT.ground);
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  group.add(ground);
+
+  for (let i = -size/2; i <= size/2; i += step) {
+    const hGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-size/2, 0.02, i),
+      new THREE.Vector3(size/2, 0.02, i)
+    ]);
+    const vGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(i, 0.02, -size/2),
+      new THREE.Vector3(i, 0.02, size/2)
+    ]);
+    group.add(new THREE.Line(hGeo, MAT.gridLine));
+    group.add(new THREE.Line(vGeo, MAT.gridLine));
+  }
+
+  const axisGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-size/2, 0.04, 0),
+    new THREE.Vector3(size/2, 0.04, 0)
+  ]);
+  const axisLine = new THREE.Line(axisGeo, new THREE.LineBasicMaterial({
+    color: C.navy, transparent: true, opacity: 0.15
+  }));
+  group.add(axisLine);
+
+  return group;
+}
+
+// ── BUILDING FACTORY ─────────────────────────────────────
+function createBuilding(w, h, d, x, z, layer = 1) {
+  const group = new THREE.Group();
+  group.userData = { layer, buildState: 0, x, z, isHovered: false };
+
+  const geo = new THREE.BoxGeometry(w, h, d);
+
+  const bp = new THREE.Mesh(geo, MAT.blueprint.clone());
+  bp.userData.type = 'blueprint';
+  bp.visible = true;
+
+  const asm = new THREE.Mesh(geo, MAT.assembly.clone());
+  asm.userData.type = 'assembly';
+  asm.visible = false;
+
+  const solid = new THREE.Mesh(geo, MAT.solid.clone());
+  solid.userData.type = 'solid';
+  solid.castShadow = true;
+  solid.receiveShadow = true;
+  solid.visible = false;
+
+  group.add(bp, asm, solid);
+  group.position.set(x, h / 2, z);
+
+  return group;
+}
+
+// ── STRUCTURAL FRAME ─────────────────────────────────────
+function createFrame(w, h, d, x, z) {
+  const group = new THREE.Group();
+  group.userData = { layer: 2, buildState: 0 };
+
+  const cols = [];
+  const positions = [[-w/2,0,-d/2],[w/2,0,-d/2],[-w/2,0,d/2],[w/2,0,d/2]];
+
+  positions.forEach(([cx,cy,cz]) => {
+    const colGeo = new THREE.CylinderGeometry(0.18, 0.18, h, 6);
+    const col = new THREE.Mesh(colGeo, MAT.blueprint.clone());
+    col.position.set(cx, h/2, cz);
+    col.castShadow = true;
+    group.add(col);
+    cols.push(col);
+  });
+
+  const beamPairs = [
+    [positions[0], positions[1]],
+    [positions[2], positions[3]],
+    [positions[0], positions[2]],
+    [positions[1], positions[3]],
+  ];
+
+  [0, h/2, h].forEach(y => {
+    beamPairs.forEach(([a, b]) => {
+      const pts = [
+        new THREE.Vector3(a[0], y, a[2]),
+        new THREE.Vector3(b[0], y, b[2])
+      ];
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const beam = new THREE.Line(geo, MAT.blueprintGlow.clone());
+      group.add(beam);
+    });
+  });
+
+  group.position.set(x, 0, z);
+  return group;
+}
+
+// ── SILO / CHIMNEY ───────────────────────────────────────
+function createSilo(r, h, x, z) {
+  const group = new THREE.Group();
+  group.userData = { layer: 1, buildState: 0, isHovered: false };
+
+  const geo = new THREE.CylinderGeometry(r, r * 1.1, h, 12);
+  const bp = new THREE.Mesh(geo, MAT.blueprint.clone());
+  const solid = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
+    color: 0xffffff, emissive: C.cyan, emissiveIntensity: 0.05
+  }));
+  solid.visible = false;
+  solid.castShadow = true;
+
+  group.add(bp, solid);
+  group.position.set(x, h/2, z);
+  return group;
+}
+
+// ── UNDERGROUND PIPES (Layer 0) ──────────────────────────
+function buildUnderground() {
+  const group = new THREE.Group();
+  const pipeColor = new THREE.MeshLambertMaterial({
+    color: 0x90e0ef, emissive: 0x0077b6, emissiveIntensity: 0.1,
+    transparent: true, opacity: 0.85
+  });
+
+  [[-8, -5, 0.3], [0, -5, 0.25], [8, -5, 0.2]].forEach(([x, y, r]) => {
+    const geo = new THREE.CylinderGeometry(r, r, 80, 8);
+    const pipe = new THREE.Mesh(geo, pipeColor);
+    pipe.rotation.z = Math.PI / 2;
+    pipe.position.set(0, y, x);
+    group.add(pipe);
+  });
+
+  for (let z = -30; z <= 30; z += 10) {
+    const geo = new THREE.CylinderGeometry(0.15, 0.15, 22, 6);
+    const pipe = new THREE.Mesh(geo, pipeColor.clone());
+    pipe.rotation.x = Math.PI / 2;
+    pipe.position.set(0, -4.5, z);
+    group.add(pipe);
+  }
+
+  group.userData = { layer: 0 };
+  return group;
+}
+
+// ── PARTICLE SYSTEM (Interactive Deep Blue Dust) ───────────
+class ParticleSystem {
+  constructor() {
+    this.count = 250;
+    this.geo = new THREE.BufferGeometry();
+    this.positions = new Float32Array(this.count * 3);
+    this.velocities = new Float32Array(this.count * 3);
+    this.ages = new Float32Array(this.count);
+    this.maxAges = new Float32Array(this.count);
+
+    for (let i = 0; i < this.count; i++) this.spawn(i);
+
+    this.geo.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
+    this.mat = new THREE.PointsMaterial({
+      color: 0x002244, // Deep Midnight Blue particles
+      size: 0.3,
+      transparent: true, opacity: 0.6, 
+      sizeAttenuation: true,
+      blending: THREE.NormalBlending,
+      depthWrite: false
+    });
+    this.points = new THREE.Points(this.geo, this.mat);
+  }
+
+  spawn(i) {
+    const spread = 40;
+    this.positions[i*3]   = (Math.random() - .5) * spread;
+    this.positions[i*3+1] = Math.random() * 2;
+    this.positions[i*3+2] = (Math.random() - .5) * spread;
+    this.velocities[i*3]   = (Math.random() - .5) * 0.02;
+    this.velocities[i*3+1] = Math.random() * 0.04 + 0.01;
+    this.velocities[i*3+2] = (Math.random() - .5) * 0.02;
+    this.ages[i] = 0;
+    this.maxAges[i] = 80 + Math.random() * 120;
+  }
+
+  update(intensity = 1.0, mouseX, mouseY) {
+    let worldMouseX = mouseX * 30;
+    let worldMouseY = -mouseY * 30; 
+    
+    for (let i = 0; i < this.count; i++) {
+      this.ages[i]++;
+      if (this.ages[i] > this.maxAges[i]) { this.spawn(i); continue; }
+      
+      this.positions[i*3]   += this.velocities[i*3];
+      this.positions[i*3+1] += this.velocities[i*3+1];
+      this.positions[i*3+2] += this.velocities[i*3+2];
+      this.velocities[i*3+1] -= 0.0004; // Gravity
+      
+      let dx = this.positions[i*3] - worldMouseX;
+      let dy = this.positions[i*3+1] - worldMouseY; 
+      let distSq = dx*dx + dy*dy;
+      
+      if (distSq < 150) {
+          this.velocities[i*3] += dx * 0.0008;
+          this.velocities[i*3+1] += dy * 0.0008; 
+          this.velocities[i*3+2] += dy * 0.0008; 
+      }
+      
+      this.velocities[i*3] *= 0.98;
+      this.velocities[i*3+2] *= 0.98;
+    }
+    this.geo.attributes.position.needsUpdate = true;
+    this.mat.opacity = 0.6 * intensity; 
+  }
+}
+
+// ── SCENE CONSTRUCTION ───────────────────────────────────
+const sceneGroups = {
+  terrain: buildGrid(),
+  underground: buildUnderground(),
+  buildings: new THREE.Group(),
+  frames: new THREE.Group(),
+  silos: new THREE.Group(),
+  particles: new ParticleSystem(),
+};
+
+scene.add(sceneGroups.terrain);
+scene.add(sceneGroups.underground);
+sceneGroups.underground.position.y = -4;
+
+const buildingDefs = [
+  [12, 8, 10, -20, -15, 1], [8, 12, 8, 0, -18, 1],
+  [14, 6, 12, 22, -12, 1], [10, 16, 8, -28, 5, 1],
+  [6, 10, 6, 16, 10, 2],   [20, 5, 14, 5, 8, 1],
+  [8, 6, 8, -10, 20, 2],   [12, 8, 10, 28, 18, 2],
+];
+buildingDefs.forEach(([w, h, d, x, z, layer]) => {
+  const b = createBuilding(w, h, d, x, z, layer);
+  sceneGroups.buildings.add(b);
+});
+scene.add(sceneGroups.buildings);
+
+const frameDefs = [
+  [8, 14, 6, -14, 5], [10, 18, 8, 10, -5], [6, 12, 5, 28, -5]
+];
+frameDefs.forEach(([w, h, d, x, z]) => {
+  sceneGroups.frames.add(createFrame(w, h, d, x, z));
+});
+scene.add(sceneGroups.frames);
+
+[[1.8, 22, -22, 10], [2.5, 18, 30, 5], [1.2, 15, -5, -28]].forEach(([r, h, x, z]) => {
+  sceneGroups.silos.add(createSilo(r, h, x, z));
+});
+scene.add(sceneGroups.silos);
+
+scene.add(sceneGroups.particles.points);
+
+// ── SECTION → SCENE STATE MAP ────────────────────────────
+const SECTION_STATES = {
+  home:      { camPos: [0, 14, 52],  camLook: [0, 2, 0],   buildState: 0,    lightIntensity: 0.9,  label: 'Drafting Phase — Master Layout' },
+  services:  { camPos: [-8, 10, 32], camLook: [-4, 4, 0],  buildState: 0.4,  lightIntensity: 1.0,  label: 'Assembly Phase — Structures Forming' },
+  expertise: { camPos: [10, 18, 28], camLook: [0, 6, -8],  buildState: 0.75, lightIntensity: 1.1,  label: 'Structural Framework — Taking Shape' },
+  about:     { camPos: [-6, 8, 22],  camLook: [0, 4, 0],   buildState: 0.9,  lightIntensity: 1.2,  label: 'Near Completion — Solid Structures' },
+  contact:   { camPos: [0, 20, 16],  camLook: [0, 0, -10], buildState: 1.0,  lightIntensity: 1.2,  label: 'Complete — Industrial Campus Built' },
+};
+
+// ── BUILD STATE APPLIER (With Hover Logic) ───────────────
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function applyBuildState(group, progress) {
+  group.children.forEach(obj => {
+    if (!obj.userData?.buildState !== undefined) return;
+
+    if (obj.userData?.layer !== undefined) {
+      const layer = obj.userData.layer;
+      const layerOffset = layer === 0 ? 0 : layer === 2 ? 0.2 : 0.1;
+      const localProg = Math.max(0, Math.min(1, (progress - layerOffset) / 0.8));
+
+      obj.scale.y = 0.05 + localProg * 0.95;
+      
+      const targetScaleXZ = obj.userData.isHovered ? 1.05 : 1.0;
+      if(obj.scale.x === undefined) obj.scale.x = 1;
+      obj.scale.x = lerp(obj.scale.x, targetScaleXZ, 0.1);
+      obj.scale.z = obj.scale.x;
+
+      obj.children.forEach(mesh => {
+        if (!mesh.userData?.type) return;
+        const t = mesh.userData.type;
+        if (t === 'blueprint') {
+          mesh.visible = localProg < 0.5;
+          if (mesh.material) mesh.material.opacity = (0.5 - localProg) * 0.35; 
+        } else if (t === 'assembly') {
+          mesh.visible = localProg >= 0.3 && localProg < 0.85;
+          if (mesh.material) mesh.material.opacity = Math.sin(localProg * Math.PI) * 0.85;
+        } else if (t === 'solid') {
+          mesh.visible = localProg >= 0.7;
+          if (mesh.material) {
+             mesh.material.opacity = Math.min(1, (localProg - 0.7) / 0.3);
+             mesh.material.emissiveIntensity = obj.userData.isHovered ? 0.3 : 0.05;
+          }
+        }
+      });
+    }
+
+    if (obj.type === 'Group' && obj.children.length === 2) {
+      const localProg = Math.max(0, Math.min(1, progress));
+      obj.scale.y = 0.02 + localProg * 0.98;
+      
+      const targetScaleXZ = obj.userData.isHovered ? 1.05 : 1.0;
+      obj.scale.x = lerp(obj.scale.x, targetScaleXZ, 0.1);
+      obj.scale.z = obj.scale.x;
+      
+      const [bp, solid] = obj.children;
+      if (bp?.material) { bp.material.opacity = (1 - localProg) * 0.25; bp.visible = localProg < 0.8; }
+      if (solid) { 
+          solid.visible = localProg > 0.6; 
+          solid.material.emissiveIntensity = obj.userData.isHovered ? 0.3 : 0.05;
+      }
+    }
+  });
+}
+
+function applyFrameState(progress) {
+  sceneGroups.frames.children.forEach((frame, fi) => {
+    const offset = fi * 0.1;
+    const lp = Math.max(0, Math.min(1, (progress - offset) / 0.7));
+    frame.children.forEach(child => {
+      if (child.material) {
+        if (child instanceof THREE.Line) {
+          child.material.opacity = 0.1 + lp * 0.25;
+        } else {
+          child.material.opacity = 0.1 + lp * 0.2;
+          child.material.emissiveIntensity = lp * 0.1;
+        }
+      }
+    });
+    frame.scale.y = Math.max(0.02, lp);
+  });
+}
+
+// ── INTERACTION HANDLERS (Drag / Swipe / Hover) ───────────
+let previousMousePosition = { x: 0, y: 0 };
+
+function handleMove(clientX, clientY) {
+  state.targetMouse.x = (clientX / window.innerWidth  - 0.5) * 2;
+  state.targetMouse.y = (clientY / window.innerHeight - 0.5) * 2;
+}
+
+window.addEventListener('mousedown', (e) => {
+    state.isDragging = true;
+    previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('mouseup', () => state.isDragging = false);
+window.addEventListener('mousemove', (e) => {
+    handleMove(e.clientX, e.clientY);
+    if (state.isDragging) {
+        const deltaX = e.clientX - previousMousePosition.x;
+        state.dragOffset.x -= deltaX * 0.005; 
+    }
+    previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+
+window.addEventListener('touchstart', (e) => {
+    state.isDragging = true;
+    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, {passive: true});
+window.addEventListener('touchend', () => state.isDragging = false);
+window.addEventListener('touchmove', (e) => {
+    handleMove(e.touches[0].clientX, e.touches[0].clientY);
+    if (state.isDragging) {
+        const deltaX = e.touches[0].clientX - previousMousePosition.x;
+        state.dragOffset.x -= deltaX * 0.008; 
+    }
+    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, {passive: true});
+
+
+// ── SCROLL DETECTION ─────────────────────────────────────
+function getCurrentSection() {
+  const sections = document.querySelectorAll('[data-scene]');
+  let current = 'home';
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.55) {
+      current = sec.dataset.scene;
+    }
+  });
+  return current;
+}
+
+function onScroll() {
+  const total = document.body.scrollHeight - window.innerHeight;
+  state.scroll = Math.max(0, Math.min(1, window.scrollY / total));
+  state.section = getCurrentSection();
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+document.addEventListener('visibilitychange', () => {
+  state.visible = !document.hidden;
+});
+
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// ── NAV ACTIVE + DOTS ────────────────────────────────────
+const navLinks = document.querySelectorAll('[data-nav]');
+const siDots = document.querySelectorAll('.si-dot');
+
+function updateNavAndDots() {
+  const sec = state.section;
+  navLinks.forEach(a => {
+    const href = a.getAttribute('href').replace('#','');
+    a.classList.toggle('active', href === `sec-${sec}`);
+  });
+  siDots.forEach((dot, i) => {
+    dot.classList.toggle('active', dot.dataset.target === `sec-${sec}`);
+  });
+}
+
+siDots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    document.getElementById(dot.dataset.target)?.scrollIntoView({ behavior:'smooth' });
+  });
+});
+
+const camPositions = {
+  home:      new THREE.Vector3(0, 14, 52),
+  services:  new THREE.Vector3(-8, 10, 38),
+  expertise: new THREE.Vector3(10, 16, 30),
+  about:     new THREE.Vector3(-5, 9, 24),
+  contact:   new THREE.Vector3(4, 18, 18),
+};
+const camLooks = {
+  home:      new THREE.Vector3(0, 2, 0),
+  services:  new THREE.Vector3(-4, 4, -5),
+  expertise: new THREE.Vector3(0, 6, -8),
+  about:     new THREE.Vector3(0, 4, 0),
+  contact:   new THREE.Vector3(0, 0, -10),
+};
+
+const currentCamPos  = new THREE.Vector3().copy(camPositions.home);
+const currentCamLook = new THREE.Vector3().copy(camLooks.home);
+const camMouseOffset = new THREE.Vector3();
+
+const perfEl = document.getElementById('perf');
+const stateEl = document.getElementById('stateLabel');
+let fpsAccum = 0, fpsFrames = 0;
+
+// ── MAIN RENDER LOOP ─────────────────────────────────────
+function animate(now = 0) {
+  requestAnimationFrame(animate);
+  if (!state.visible) return;
+
+  const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+  state.lastTime = now;
+  state.time += dt;
+
+  fpsFrames++;
+  fpsAccum += dt;
+  if (fpsAccum >= 1) {
+    state.fps = Math.round(fpsFrames / fpsAccum);
+    perfEl.textContent = `FPS: ${state.fps}`;
+    fpsFrames = 0; fpsAccum = 0;
+  }
+
+  state.mouse.x = lerp(state.mouse.x, state.targetMouse.x, 0.08);
+  state.mouse.y = lerp(state.mouse.y, state.targetMouse.y, 0.08);
+
+  const sec = state.section;
+  const ss = SECTION_STATES[sec] || SECTION_STATES.home;
+
+  const targetPos  = camPositions[sec] || camPositions.home;
+  const targetLook = camLooks[sec] || camLooks.home;
+
+  currentCamPos.lerp(targetPos, 0.025);
+  currentCamLook.lerp(targetLook, 0.025);
+
+  camMouseOffset.set(
+    state.mouse.x * 4.0,
+    -state.mouse.y * 2.5,
+    0
+  );
+
+  camera.position.copy(currentCamPos).add(camMouseOffset);
+  camera.lookAt(currentCamLook);
+  
+  // ── RAYCASTING (HOVER EFFECT) ──
+  raycaster.setFromCamera(state.mouse, camera);
+  
+  sceneGroups.buildings.children.forEach(b => b.userData.isHovered = false);
+  sceneGroups.silos.children.forEach(s => s.userData.isHovered = false);
+  
+  const intersects = raycaster.intersectObjects([...sceneGroups.buildings.children, ...sceneGroups.silos.children], true);
+  if (intersects.length > 0) {
+      let obj = intersects[0].object;
+      while(obj.parent && obj.parent !== sceneGroups.buildings && obj.parent !== sceneGroups.silos) {
+          obj = obj.parent;
+      }
+      if (obj.userData !== undefined) obj.userData.isHovered = true;
+  }
+
+  const buildProg = ss.buildState;
+
+  applyBuildState(sceneGroups.buildings, buildProg);
+  applyBuildState(sceneGroups.silos, buildProg);
+  applyFrameState(buildProg);
+
+  sunLight.intensity = lerp(sunLight.intensity, ss.lightIntensity, 0.02);
+
+  sceneGroups.underground.position.y = lerp(
+    sceneGroups.underground.position.y,
+    buildProg < 0.15 ? 0 : -4,
+    0.04
+  );
+  sceneGroups.underground.children.forEach(p => {
+    if (p.material) p.material.opacity = lerp(p.material.opacity, buildProg < 0.15 ? 0.85 : 0, 0.03);
+  });
+
+  const particleIntensity = Math.max(0, 1 - Math.abs(buildProg - 0.5) * 3);
+  sceneGroups.particles.update(particleIntensity, state.mouse.x, state.mouse.y);
+
+  sceneGroups.terrain.children.forEach(child => {
+    if (child instanceof THREE.Line) {
+      const mat = child.material;
+      if (mat && mat !== MAT.gridLine) {
+        mat.opacity = 0.08 + Math.sin(state.time * 0.5) * 0.06;
+      }
+    }
+  });
+
+  if (!state.isDragging) {
+      state.dragOffset.x = lerp(state.dragOffset.x, 0, 0.02);
+  }
+
+  let targetRotationY = (state.mouse.x * 0.05) + state.dragOffset.x;
+  
+  sceneGroups.buildings.rotation.y = lerp(
+    sceneGroups.buildings.rotation.y,
+    targetRotationY,
+    0.08
+  );
+  sceneGroups.frames.rotation.y = sceneGroups.buildings.rotation.y;
+  sceneGroups.silos.rotation.y  = sceneGroups.buildings.rotation.y;
+
+  stateEl.textContent = ss.label;
+  updateNavAndDots();
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ── FORM SUBMIT ──────────────────────────────────────────
+window.sendEnq = function() {
+  const name    = document.getElementById('fn').value.trim();
+  const company = document.getElementById('fc').value.trim();
+  const phone   = document.getElementById('fp').value.trim();
+  const email   = document.getElementById('fe').value.trim();
+  const service = document.getElementById('fs').value;
+  const details = document.getElementById('fd').value.trim();
+
+  if (!name)    { alert('Please enter your name.'); return; }
+  if (!phone)   { alert('Please enter your phone number.'); return; }
+  if (!service) { alert('Please select a service.'); return; }
+  if (!details) { alert('Please describe your project.'); return; }
+
+  const subject = encodeURIComponent(`Project Enquiry — ${service} — ${name}`);
+  const body = encodeURIComponent(
+`New Project Enquiry from Sai Meghana Technical Consultants LLP Website
+
+CONTACT DETAILS
+───────────────────────
+Name: ${name}
+Company: ${company || '—'}
+Phone: ${phone}
+Email: ${email || '—'}
+
+PROJECT DETAILS
+───────────────────────
+Service Required: ${service}
+
+Description:
+${details}
+
+───────────────────────
+Submitted via website enquiry form.`
+  );
+
+  window.location.href = `mailto:vnvlrao@yahoo.com?subject=${subject}&body=${body}`;
+
+  setTimeout(() => {
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('successArea').style.display = 'block';
+  }, 1200);
+};
+
+// ── CARD STAGGER ANIMATION ───────────────────────────────
+document.querySelectorAll('.svc-card').forEach((c, i) => {
+  c.style.opacity = '0';
+  c.style.transform = 'translateY(20px)';
+  c.style.transition = `opacity .5s ${i * 0.07}s ease, transform .5s ${i * 0.07}s ease, background .4s`;
+  const o = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { c.style.opacity = '1'; c.style.transform = 'none'; o.unobserve(c); }
+  }, { threshold: 0.05 });
+  o.observe(c);
+});
+
+document.querySelectorAll('.exp-item').forEach((c, i) => {
+  c.style.opacity = '0';
+  c.style.transform = 'translateX(-18px)';
+  c.style.transition = `opacity .5s ${i * 0.05}s ease, transform .5s ${i * 0.05}s ease, background .3s`;
+  const o = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { c.style.opacity = '1'; c.style.transform = 'none'; o.unobserve(c); }
+  }, { threshold: 0.04 });
+  o.observe(c);
+});
+
+</script>
+</body>
+</html>
